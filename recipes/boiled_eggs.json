@@ -1,0 +1,23 @@
+{
+    "schema_version": "1.0",
+    "id": "boiled_eggs",
+    "name": "Boiled Eggs",
+    "cuisine": "Global",
+    "prep_time_minutes": 1,
+    "cook_time_minutes": 12,
+    "servings": 2,
+    "ingredients": [
+        {"name": "egg", "quantity": 4, "unit": "piece"},
+        {"name": "water", "quantity": 500, "unit": "ml"},
+        {"name": "salt", "quantity": 3, "unit": "g"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "water", "quantity": 500, "unit": "ml", "description": "Add water"},
+        {"action": "add", "ingredient": "salt", "quantity": 3, "unit": "g", "description": "Add salt"},
+        {"action": "heat", "target_temp": 100, "description": "Bring to boil", "timeout_s": 180},
+        {"action": "wait_condition", "condition": "is_boiling", "description": "Wait for rolling boil", "timeout_s": 180, "timeout_fallback": "continue"},
+        {"action": "add", "ingredient": "egg", "quantity": 4, "unit": "piece", "description": "Gently add eggs"},
+        {"action": "cook", "target_temp": 98, "rpm": 0, "duration": 600, "description": "Boil eggs for 10 minutes", "timeout_s": 720},
+        {"action": "stop", "description": "Boiled eggs are ready"}
+    ]
+}

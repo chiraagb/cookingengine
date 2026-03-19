@@ -1,0 +1,100 @@
+{
+    "schema_version": "1.0",
+    "id": "masala_chai",
+    "name": "Masala Chai",
+    "cuisine": "Indian",
+    "prep_time_minutes": 2,
+    "cook_time_minutes": 8,
+    "servings": 2,
+    "ingredients": [
+        {"name": "water", "quantity": 250, "unit": "ml"},
+        {"name": "milk", "quantity": 250, "unit": "ml"},
+        {"name": "tea_leaves", "quantity": 10, "unit": "g"},
+        {"name": "sugar", "quantity": 20, "unit": "g"},
+        {"name": "ginger", "quantity": 5, "unit": "g"},
+        {"name": "cardamom", "quantity": 2, "unit": "piece"}
+    ],
+    "steps": [
+        {
+            "action": "add",
+            "ingredient": "water",
+            "quantity": 250,
+            "unit": "ml",
+            "description": "Add water to the vessel"
+        },
+        {
+            "action": "add",
+            "ingredient": "ginger",
+            "quantity": 5,
+            "unit": "g",
+            "description": "Add crushed ginger"
+        },
+        {
+            "action": "add",
+            "ingredient": "cardamom",
+            "quantity": 2,
+            "unit": "piece",
+            "description": "Add crushed cardamom"
+        },
+        {
+            "action": "heat",
+            "target_temp": 100,
+            "description": "Bring water with spices to a boil",
+            "timeout_s": 180
+        },
+        {
+            "action": "wait_condition",
+            "condition": "is_boiling",
+            "description": "Wait for a rolling boil",
+            "timeout_s": 180,
+            "timeout_fallback": "continue"
+        },
+        {
+            "action": "add",
+            "ingredient": "tea_leaves",
+            "quantity": 10,
+            "unit": "g",
+            "description": "Add tea leaves"
+        },
+        {
+            "action": "cook",
+            "target_temp": 95,
+            "rpm": 30,
+            "duration": 60,
+            "description": "Simmer tea leaves for 1 minute",
+            "timeout_s": 120
+        },
+        {
+            "action": "add",
+            "ingredient": "milk",
+            "quantity": 250,
+            "unit": "ml",
+            "description": "Add milk"
+        },
+        {
+            "action": "add",
+            "ingredient": "sugar",
+            "quantity": 20,
+            "unit": "g",
+            "description": "Add sugar"
+        },
+        {
+            "action": "heat",
+            "target_temp": 95,
+            "description": "Bring chai back up to temperature",
+            "timeout_s": 180
+        },
+        {
+            "action": "cook",
+            "target_temp": 90,
+            "rpm": 30,
+            "duration": 120,
+            "description": "Simmer chai for 2 minutes",
+            "timeout_s": 180
+        },
+        {
+            "action": "stop",
+            "description": "Chai is ready — turn off all actuators"
+        }
+    ]
+}

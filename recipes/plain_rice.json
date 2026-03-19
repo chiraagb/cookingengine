@@ -1,0 +1,25 @@
+{
+    "schema_version": "1.0",
+    "id": "plain_rice",
+    "name": "Plain Steamed Rice",
+    "cuisine": "Indian",
+    "prep_time_minutes": 5,
+    "cook_time_minutes": 20,
+    "servings": 2,
+    "ingredients": [
+        {"name": "rice", "quantity": 200, "unit": "g"},
+        {"name": "water", "quantity": 400, "unit": "ml"},
+        {"name": "salt", "quantity": 3, "unit": "g"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "water", "quantity": 400, "unit": "ml", "description": "Add water"},
+        {"action": "add", "ingredient": "salt", "quantity": 3, "unit": "g", "description": "Add salt"},
+        {"action": "heat", "target_temp": 100, "description": "Bring water to a boil", "timeout_s": 180},
+        {"action": "wait_condition", "condition": "is_boiling", "description": "Wait for boil", "timeout_s": 180, "timeout_fallback": "continue"},
+        {"action": "add", "ingredient": "rice", "quantity": 200, "unit": "g", "description": "Add washed rice"},
+        {"action": "cook", "target_temp": 95, "rpm": 20, "duration": 30, "description": "Stir gently once", "timeout_s": 60},
+        {"action": "cook", "target_temp": 85, "rpm": 0, "duration": 900, "description": "Simmer covered for 15 minutes", "timeout_s": 1080},
+        {"action": "wait", "duration": 300, "description": "Let rice rest for 5 minutes", "timeout_s": 360},
+        {"action": "stop", "description": "Rice is ready"}
+    ]
+}

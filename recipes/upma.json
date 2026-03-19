@@ -1,0 +1,37 @@
+{
+    "schema_version": "1.0",
+    "id": "upma",
+    "name": "Rava Upma",
+    "cuisine": "South Indian",
+    "prep_time_minutes": 5,
+    "cook_time_minutes": 15,
+    "servings": 2,
+    "ingredients": [
+        {"name": "rava", "quantity": 150, "unit": "g"},
+        {"name": "water", "quantity": 400, "unit": "ml"},
+        {"name": "oil", "quantity": 15, "unit": "ml"},
+        {"name": "mustard_seeds", "quantity": 3, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "piece"},
+        {"name": "green_chili", "quantity": 2, "unit": "piece"},
+        {"name": "salt", "quantity": 5, "unit": "g"},
+        {"name": "lemon_juice", "quantity": 10, "unit": "ml"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "oil", "quantity": 15, "unit": "ml", "description": "Add oil"},
+        {"action": "heat", "target_temp": 160, "description": "Heat oil", "timeout_s": 90},
+        {"action": "add", "ingredient": "mustard_seeds", "quantity": 3, "unit": "g", "description": "Add mustard seeds"},
+        {"action": "wait", "duration": 5, "description": "Pop mustard seeds"},
+        {"action": "add", "ingredient": "onion", "quantity": 1, "unit": "piece", "description": "Add chopped onion"},
+        {"action": "add", "ingredient": "green_chili", "quantity": 2, "unit": "piece", "description": "Add green chilies"},
+        {"action": "cook", "target_temp": 150, "rpm": 35, "duration": 45, "description": "Sauté onions", "timeout_s": 90},
+        {"action": "add", "ingredient": "water", "quantity": 400, "unit": "ml", "description": "Add water"},
+        {"action": "add", "ingredient": "salt", "quantity": 5, "unit": "g", "description": "Add salt"},
+        {"action": "heat", "target_temp": 100, "description": "Bring water to boil", "timeout_s": 120},
+        {"action": "wait_condition", "condition": "is_boiling", "description": "Wait for boil", "timeout_s": 120, "timeout_fallback": "continue"},
+        {"action": "add", "ingredient": "rava", "quantity": 150, "unit": "g", "description": "Slowly add rava while stirring"},
+        {"action": "cook", "target_temp": 90, "rpm": 50, "duration": 120, "description": "Cook rava stirring continuously to avoid lumps", "timeout_s": 180},
+        {"action": "add", "ingredient": "lemon_juice", "quantity": 10, "unit": "ml", "description": "Add lemon juice"},
+        {"action": "stir", "rpm": 30, "duration": 15, "description": "Final mix"},
+        {"action": "stop", "description": "Upma is ready"}
+    ]
+}

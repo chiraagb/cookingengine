@@ -1,0 +1,38 @@
+{
+    "schema_version": "1.0",
+    "id": "poha",
+    "name": "Poha (Flattened Rice)",
+    "cuisine": "Indian",
+    "prep_time_minutes": 5,
+    "cook_time_minutes": 10,
+    "servings": 2,
+    "ingredients": [
+        {"name": "poha", "quantity": 200, "unit": "g"},
+        {"name": "oil", "quantity": 15, "unit": "ml"},
+        {"name": "mustard_seeds", "quantity": 3, "unit": "g"},
+        {"name": "onion", "quantity": 1, "unit": "piece"},
+        {"name": "green_chili", "quantity": 2, "unit": "piece"},
+        {"name": "turmeric", "quantity": 2, "unit": "g"},
+        {"name": "salt", "quantity": 5, "unit": "g"},
+        {"name": "peanuts", "quantity": 20, "unit": "g"},
+        {"name": "lemon_juice", "quantity": 10, "unit": "ml"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "oil", "quantity": 15, "unit": "ml", "description": "Add oil"},
+        {"action": "heat", "target_temp": 160, "description": "Heat oil", "timeout_s": 90},
+        {"action": "add", "ingredient": "mustard_seeds", "quantity": 3, "unit": "g", "description": "Add mustard seeds"},
+        {"action": "wait", "duration": 5, "description": "Let mustard seeds crackle"},
+        {"action": "add", "ingredient": "peanuts", "quantity": 20, "unit": "g", "description": "Add peanuts"},
+        {"action": "cook", "target_temp": 150, "rpm": 30, "duration": 20, "description": "Fry peanuts", "timeout_s": 45},
+        {"action": "add", "ingredient": "onion", "quantity": 1, "unit": "piece", "description": "Add chopped onion"},
+        {"action": "add", "ingredient": "green_chili", "quantity": 2, "unit": "piece", "description": "Add green chilies"},
+        {"action": "cook", "target_temp": 140, "rpm": 35, "duration": 45, "description": "Sauté onion", "timeout_s": 90},
+        {"action": "add", "ingredient": "turmeric", "quantity": 2, "unit": "g", "description": "Add turmeric"},
+        {"action": "add", "ingredient": "poha", "quantity": 200, "unit": "g", "description": "Add soaked poha"},
+        {"action": "add", "ingredient": "salt", "quantity": 5, "unit": "g", "description": "Add salt"},
+        {"action": "cook", "target_temp": 110, "rpm": 30, "duration": 120, "description": "Cook poha gently", "timeout_s": 180},
+        {"action": "add", "ingredient": "lemon_juice", "quantity": 10, "unit": "ml", "description": "Add lemon juice"},
+        {"action": "stir", "rpm": 40, "duration": 20, "description": "Mix well"},
+        {"action": "stop", "description": "Poha is ready"}
+    ]
+}

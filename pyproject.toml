@@ -1,0 +1,53 @@
+[project]
+name = "cooking-engine"
+version = "0.1.0"
+description = "A software-first automated cooking engine with simulation, API, and dashboard"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.34.0",
+    "pydantic>=2.10.0",
+    "networkx>=3.4",
+    "redis>=5.2.0",
+    "celery>=5.4.0",
+    "asyncio-mqtt>=0.16.2",
+    "simpy>=4.1.1",
+    "sqlalchemy>=2.0.36",
+    "alembic>=1.14.0",
+    "psycopg2-binary>=2.9.10",
+    "prometheus-client>=0.21.0",
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+    "websockets>=14.1",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0.2",
+    "python-multipart>=0.0.18",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "httpx>=0.28.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.hatch.build.targets.wheel]
+packages = ["engine", "api", "simulation"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

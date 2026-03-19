@@ -1,0 +1,24 @@
+{
+    "schema_version": "1.0",
+    "id": "hot_chocolate",
+    "name": "Hot Chocolate",
+    "cuisine": "Continental",
+    "prep_time_minutes": 2,
+    "cook_time_minutes": 5,
+    "servings": 1,
+    "ingredients": [
+        {"name": "milk", "quantity": 250, "unit": "ml"},
+        {"name": "cocoa_powder", "quantity": 15, "unit": "g"},
+        {"name": "sugar", "quantity": 20, "unit": "g"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "milk", "quantity": 250, "unit": "ml", "description": "Add milk"},
+        {"action": "heat", "target_temp": 70, "description": "Warm milk gently", "timeout_s": 120},
+        {"action": "add", "ingredient": "cocoa_powder", "quantity": 15, "unit": "g", "description": "Add cocoa powder"},
+        {"action": "add", "ingredient": "sugar", "quantity": 20, "unit": "g", "description": "Add sugar"},
+        {"action": "stir", "rpm": 80, "duration": 30, "description": "Whisk vigorously to dissolve"},
+        {"action": "heat", "target_temp": 85, "description": "Heat to serving temperature", "timeout_s": 90},
+        {"action": "stir", "rpm": 50, "duration": 15, "description": "Final gentle stir"},
+        {"action": "stop", "description": "Hot chocolate is ready"}
+    ]
+}

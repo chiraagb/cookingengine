@@ -1,0 +1,43 @@
+{
+    "schema_version": "1.0",
+    "id": "dal_tadka",
+    "name": "Dal Tadka",
+    "cuisine": "Indian",
+    "prep_time_minutes": 10,
+    "cook_time_minutes": 25,
+    "servings": 3,
+    "ingredients": [
+        {"name": "dal", "quantity": 200, "unit": "g"},
+        {"name": "water", "quantity": 600, "unit": "ml"},
+        {"name": "salt", "quantity": 8, "unit": "g"},
+        {"name": "turmeric", "quantity": 3, "unit": "g"},
+        {"name": "oil", "quantity": 20, "unit": "ml"},
+        {"name": "onion", "quantity": 1, "unit": "piece"},
+        {"name": "tomato", "quantity": 1, "unit": "piece"},
+        {"name": "garlic_clove", "quantity": 4, "unit": "piece"},
+        {"name": "cumin_seeds", "quantity": 3, "unit": "g"},
+        {"name": "red_chili_powder", "quantity": 3, "unit": "g"}
+    ],
+    "steps": [
+        {"action": "add", "ingredient": "dal", "quantity": 200, "unit": "g", "description": "Add washed toor dal"},
+        {"action": "add", "ingredient": "water", "quantity": 600, "unit": "ml", "description": "Add water"},
+        {"action": "add", "ingredient": "turmeric", "quantity": 3, "unit": "g", "description": "Add turmeric"},
+        {"action": "add", "ingredient": "salt", "quantity": 8, "unit": "g", "description": "Add salt"},
+        {"action": "heat", "target_temp": 100, "description": "Bring to a boil", "timeout_s": 180},
+        {"action": "wait_condition", "condition": "is_boiling", "description": "Wait for boil", "timeout_s": 180, "timeout_fallback": "continue"},
+        {"action": "cook", "target_temp": 90, "rpm": 20, "duration": 900, "description": "Simmer dal for 15 minutes until soft", "timeout_s": 1080},
+        {"action": "stir", "rpm": 60, "duration": 30, "description": "Mash dal slightly"},
+        {"action": "add", "ingredient": "oil", "quantity": 20, "unit": "ml", "description": "Add oil for tadka"},
+        {"action": "heat", "target_temp": 170, "description": "Heat oil", "timeout_s": 120},
+        {"action": "add", "ingredient": "cumin_seeds", "quantity": 3, "unit": "g", "description": "Add cumin seeds"},
+        {"action": "wait", "duration": 5, "description": "Let cumin splutter"},
+        {"action": "add", "ingredient": "garlic_clove", "quantity": 4, "unit": "piece", "description": "Add minced garlic"},
+        {"action": "add", "ingredient": "onion", "quantity": 1, "unit": "piece", "description": "Add chopped onion"},
+        {"action": "cook", "target_temp": 160, "rpm": 40, "duration": 60, "description": "Sauté onion", "timeout_s": 120},
+        {"action": "add", "ingredient": "tomato", "quantity": 1, "unit": "piece", "description": "Add tomato"},
+        {"action": "add", "ingredient": "red_chili_powder", "quantity": 3, "unit": "g", "description": "Add red chili powder"},
+        {"action": "cook", "target_temp": 140, "rpm": 35, "duration": 60, "description": "Cook tadka", "timeout_s": 120},
+        {"action": "stir", "rpm": 50, "duration": 30, "description": "Mix tadka into dal"},
+        {"action": "stop", "description": "Dal tadka is ready"}
+    ]
+}

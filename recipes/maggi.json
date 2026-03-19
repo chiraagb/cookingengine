@@ -1,0 +1,68 @@
+{
+    "schema_version": "1.0",
+    "id": "maggi_classic",
+    "name": "Maggi Noodles (Classic)",
+    "cuisine": "Indian",
+    "prep_time_minutes": 2,
+    "cook_time_minutes": 10,
+    "servings": 1,
+    "ingredients": [
+        {"name": "water", "quantity": 300, "unit": "ml"},
+        {"name": "maggi_noodles", "quantity": 1, "unit": "packet"},
+        {"name": "maggi_masala", "quantity": 1, "unit": "packet"}
+    ],
+    "steps": [
+        {
+            "action": "add",
+            "ingredient": "water",
+            "quantity": 300,
+            "unit": "ml",
+            "description": "Add 300ml of water to the vessel"
+        },
+        {
+            "action": "heat",
+            "target_temp": 100,
+            "description": "Bring water to a boil",
+            "timeout_s": 180
+        },
+        {
+            "action": "wait_condition",
+            "condition": "is_boiling",
+            "description": "Wait until water is at a rolling boil",
+            "timeout_s": 180,
+            "timeout_fallback": "continue"
+        },
+        {
+            "action": "add",
+            "ingredient": "maggi_noodles",
+            "quantity": 1,
+            "unit": "packet",
+            "description": "Add Maggi noodles"
+        },
+        {
+            "action": "add",
+            "ingredient": "maggi_masala",
+            "quantity": 1,
+            "unit": "packet",
+            "description": "Add the masala packet"
+        },
+        {
+            "action": "cook",
+            "target_temp": 95,
+            "rpm": 40,
+            "duration": 120,
+            "description": "Cook with gentle stirring for 2 minutes",
+            "timeout_s": 180
+        },
+        {
+            "action": "stir",
+            "rpm": 60,
+            "duration": 30,
+            "description": "Final vigorous stir to mix masala evenly"
+        },
+        {
+            "action": "stop",
+            "description": "Turn off all actuators — Maggi is ready"
+        }
+    ]
+}
